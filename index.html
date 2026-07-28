@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Expense Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#e3e5ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:420px;
+    background:rgb(104, 156, 158);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    font-size:16px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.summary{
+    margin-top:20px;
+    background:#eef7ff;
+    padding:15px;
+    border-radius:10px;
+}
+
+.summary p{
+    margin:8px 0;
+    font-weight:bold;
+}
+
+ul{
+    margin-top:15px;
+}
+
+li{
+    padding:8px;
+    border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2> Smart Expense Calculator</h2>
+
+<input type="text" id="title" placeholder="Description">
+
+<input type="number" id="amount" placeholder="Amount">
+
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<button onclick="addTransaction()">Add Transaction</button>
+
+<div class="summary">
+
+<p>Total Income: ₹<span id="income">0</span></p>
+
+<p>Total Expenses: ₹<span id="expense">0</span></p>
+
+<p>Remaining Balance: ₹<span id="balance">0</span></p>
+
+<p>Savings %: <span id="savingPercent">0</span>%</p>
+
+<p>Expense %: <span id="expensePercent">0</span>%</p>
+
+</div>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+
+const transactions=[];
+
+function addTransaction(){
+
+let title=document.getElementById("title").value;
+let amount=Number(document.getElementById("amount").value);
+let type=document.getElementById("type").value;
+
+if(title===""||amount<=0){
+alert("Enter valid details");
+return;
+}
+
+transactions.push({
+title,
+amount,
+type
+});
+
+document.getElementById("title").value="";
+document.getElementById("amount").value="";
+
+updateUI();
+
+}
+
+function updateUI(){
+
+let totalIncome=0;
+let totalExpense=0;
+
+const list=document.getElementById("list");
+list.innerHTML="";
+
+for(let t of transactions){
+
+let li=document.createElement("li");
+
+li.innerHTML=
+`${t.title} - ₹${t.amount} (${t.type})`;
+
+list.appendChild(li);
+
+if(t.type==="income"){
+totalIncome+=t.amount;
+}else{
+totalExpense+=t.amount;
+}
+
+}
+
+let balance=totalIncome-totalExpense;
+
+let savingPercent=0;
+let expensePercent=0;
+
+if(totalIncome>0){
+
+savingPercent=((balance/totalIncome)*100).toFixed(2);
+
+expensePercent=((totalExpense/totalIncome)*100).toFixed(2);
+
+}
+
+document.getElementById("income").innerText=totalIncome;
+
+document.getElementById("expense").innerText=totalExpense;
+
+document.getElementById("balance").innerText=balance;
+
+document.getElementById("savingPercent").innerText=savingPercent;
+
+document.getElementById("expensePercent").innerText=expensePercent;
+
+}
+
+</script>
+
+</body>
+</html>
